@@ -178,8 +178,8 @@ import ArrowLink from '../ui/ArrowLink.astro';
      (on the right) sweeps its light across the word */
   .hero-word .build-letter {
     animation:
-      letter-build 1.1s var(--ease-premium) calc(250ms + var(--i) * 85ms) backwards,
-      letter-light 1s ease-in-out calc(1350ms + (4 - var(--i)) * 90ms);
+      letter-build 1.1s var(--ease-premium) calc(80ms + var(--i) * 75ms) backwards,
+      letter-light 1s ease-in-out calc(1100ms + (4 - var(--i)) * 90ms);
   }
 
   @keyframes letter-build {
@@ -207,11 +207,11 @@ import ArrowLink from '../ui/ArrowLink.astro';
   }
 
   .hero-subheadline {
-    animation: rise-in 1s var(--ease-premium) 850ms backwards;
+    animation: rise-in 800ms var(--ease-premium) 200ms backwards;
   }
 
   .hero-explore-wrapper {
-    animation: rise-in 1s var(--ease-premium) 1050ms backwards;
+    animation: rise-in 800ms var(--ease-premium) 450ms backwards;
   }
 
   /* Supporting Copy */
