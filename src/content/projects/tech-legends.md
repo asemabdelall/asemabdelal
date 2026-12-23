@@ -5,7 +5,7 @@ category: "Robotics & Voice AI / Web & PWA"
 year: "2026"
 role: "Team Captain & Lead Full-Stack Engineer"
 featured: true
-order: 6
+order: 0
 image: "/images/tech-legends.png"
 tags: ["Real-Time Voice AI", "Robotics", "Robot Simulators", "Team Dashboard", "PDF Reports", "PWA"]
 accentColor: "#2F7DFF"
