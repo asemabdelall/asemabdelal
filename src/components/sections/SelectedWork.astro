@@ -7,6 +7,7 @@ import rahafitImg from '../../assets/images/rahafit.png';
 import goldproImg from '../../assets/images/goldpro.png';
 import goldproWebImg from '../../assets/images/goldpro-web.png';
 import ihubImg from '../../assets/images/ihub.png';
+import techLegendsImg from '../../assets/images/tech-legends.png';
 
 const allProjects = await getCollection('projects');
 const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
@@ -17,6 +18,7 @@ const projectImages: Record<string, ImageMetadata> = {
   'goldpro': goldproImg,
   'goldpro-web': goldproWebImg,
   'ihub': ihubImg,
+  'tech-legends': techLegendsImg,
 };
 ---
 
