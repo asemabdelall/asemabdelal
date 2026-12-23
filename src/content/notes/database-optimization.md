@@ -2,7 +2,7 @@
 title: "How High Performance Directly Increases Online Conversion"
 description: "Why technical speed is one of the highest-ROI investments you can make for your digital business."
 publishedDate: "Aug 2025"
-readTime: "3 min read"
+readTime: "1 min read"
 tags: ["Performance", "Business ROI", "Conversion"]
 featured: true
 order: 2

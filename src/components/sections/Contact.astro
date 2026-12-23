@@ -28,14 +28,17 @@ const socialChannels = [
     <div class="contact-flow">
       <div class="contact-header">
         <h2 class="contact-headline">
-          LET'S <span class="accent-text">BUILD</span>.
+          <span class="sr-only">Let's build.</span>
+          <span aria-hidden="true">LET'S <span class="accent-text" data-build="scroll">{[...'BUILD'].map((letter) => (
+            <span class="build-letter">{letter}</span>
+          ))}</span>.</span>
         </h2>
-        <p class="contact-subtext">
+        <p class="contact-subtext" data-rise>
           If you are planning a new product, web platform, or mobile application, let's talk through your requirements.
         </p>
       </div>
 
-      <div class="contact-channels">
+      <div class="contact-channels" data-group>
         <!-- Premium WhatsApp Action Card -->
         <div class="whatsapp-card">
           <div class="whatsapp-header">
@@ -71,13 +74,13 @@ const socialChannels = [
               class="action-btn primary"
             >
               <span>Chat on WhatsApp</span>
-              <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg class="arrow-svg arrow-loop" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
 
-            <button id="copy-phone-btn" class="action-btn secondary" aria-label="Copy phone number">
-              <span id="copy-status-text">Copy Number</span>
+            <button id="copy-phone-btn" class="action-btn secondary">
+              <span id="copy-status-text" aria-live="polite">Copy Number</span>
               <svg class="copy-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="5" y="5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
                 <path d="M3 11V3.5C3 3.22386 3.22386 3 3.5 3H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -89,14 +92,14 @@ const socialChannels = [
         </div>
 
         <!-- Social Channels Grid (GitHub & Instagram) -->
-        <div class="social-channels-grid">
+        <div class="social-channels-grid" data-spotlight>
           {socialChannels.map((channel) => (
             <a 
               href={channel.url} 
               target="_blank" 
               rel="noopener noreferrer" 
-              class="social-card"
-              style={`--social-accent: ${channel.color};`}
+              class="social-card spot"
+              style={`--social-accent: ${channel.color}; --spot: ${channel.color};`}
             >
               <div class="social-icon-box">
                 <img 
@@ -167,7 +170,7 @@ const socialChannels = [
 
   .contact-channels {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: clamp(2rem, 4vw, 3.5rem);
     align-items: stretch;
   }
@@ -367,6 +370,7 @@ const socialChannels = [
 
   .social-info {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
@@ -376,7 +380,8 @@ const socialChannels = [
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
   }
 
   .social-title {
@@ -418,33 +423,24 @@ const socialChannels = [
 
   @media (max-width: 900px) {
     .contact-channels {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 2rem;
     }
   }
 </style>
 
 <script>
-  function initPhoneCopy() {
-    const copyBtn = document.getElementById('copy-phone-btn');
-    const copyText = document.getElementById('copy-status-text');
-    const phone = '+96594135865';
+  const copyText = document.getElementById('copy-status-text')!;
+  let reset: number | undefined;
 
-    copyBtn?.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(phone);
-        if (copyText) {
-          copyText.textContent = 'Copied!';
-          setTimeout(() => {
-            copyText.textContent = 'Copy Number';
-          }, 2400);
-        }
-      } catch (err) {
-        console.error('Failed to copy phone number', err);
-      }
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', initPhoneCopy);
-  document.addEventListener('astro:page-load', initPhoneCopy);
+  document.getElementById('copy-phone-btn')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('+96594135865');
+      copyText.textContent = 'Copied!';
+    } catch {
+      copyText.textContent = 'Copy failed';
+    }
+    clearTimeout(reset);
+    reset = window.setTimeout(() => (copyText.textContent = 'Copy Number'), 2400);
+  });
 </script>

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
+import ArrowLink from '../ui/ArrowLink.astro';
 import mixchatImg from '../../assets/images/mixchat.png';
 import rahafitImg from '../../assets/images/rahafit.png';
 import goldproImg from '../../assets/images/goldpro.png';
@@ -27,8 +28,8 @@ const projectImages: Record<string, ImageMetadata> = {
     <!-- Section Introduction -->
     <div class="work-header">
       <div class="work-title-row">
-        <h2 class="work-heading">Selected Work.</h2>
-        <p class="work-subtext">Recent digital products, mobile applications, and custom business platforms.</p>
+        <h2 class="work-heading" data-title>Selected Work.</h2>
+        <p class="work-subtext" data-rise>Recent digital products, mobile applications, and custom business platforms.</p>
       </div>
     </div>
 
@@ -43,13 +44,15 @@ const projectImages: Record<string, ImageMetadata> = {
           <article class={`project-story-item ${isReversed ? 'is-reversed' : ''}`}>
             <!-- Project High-Fidelity Media Showcase -->
             <div class="project-media-card">
-              <div class="project-media-inner">
+              <div class="project-media-inner" data-tilt>
                 <div class="media-real-image-container">
                   {imageAsset ? (
                     <Image 
                       src={imageAsset} 
                       alt={`${project.data.title} showcase screenshot`} 
                       class="project-showcase-img"
+                      widths={[480, 800, 1200, 1600].filter((w) => w <= imageAsset.width).concat(imageAsset.width < 1200 ? imageAsset.width : [])}
+                      sizes="(max-width: 980px) 90vw, 52vw"
                       loading="lazy"
                     />
                   ) : (
@@ -86,6 +89,12 @@ const projectImages: Record<string, ImageMetadata> = {
                   <span class="tech-tag">{tag}</span>
                 ))}
               </div>
+
+              {project.data.liveUrl && (
+                <ArrowLink href={project.data.liveUrl} text="Visit site" variant="visit" external>
+                  <span class="sr-only"> — {project.data.title}</span>
+                </ArrowLink>
+              )}
             </div>
           </article>
         );
@@ -132,7 +141,7 @@ const projectImages: Record<string, ImageMetadata> = {
   .projects-list {
     display: flex;
     flex-direction: column;
-    gap: clamp(5rem, 8vw, 9rem);
+    gap: clamp(4.5rem, 7.5vw, 8rem);
   }
 
   .project-story-item {
@@ -171,21 +180,22 @@ const projectImages: Record<string, ImageMetadata> = {
     border-radius: var(--radius-xl);
     overflow: hidden;
     box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
-    transition: transform var(--duration-normal) var(--ease-premium),
+    transform: perspective(1400px) translateY(var(--lift, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 600ms var(--ease-premium),
                 box-shadow var(--duration-normal) var(--ease-premium),
                 border-color var(--duration-normal) var(--ease-premium);
   }
 
   .project-media-card:hover .project-media-inner {
-    transform: translateY(-4px);
+    --lift: -4px;
     border-color: rgba(255, 255, 255, 0.14);
     box-shadow: 0 28px 64px rgba(0, 0, 0, 0.8);
   }
 
   .card-ambient-glow {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: var(--gy, 50%);
+    left: var(--gx, 50%);
     width: 70%;
     height: 70%;
     transform: translate(-50%, -50%);
@@ -193,7 +203,7 @@ const projectImages: Record<string, ImageMetadata> = {
     opacity: 0.08;
     filter: blur(50px);
     pointer-events: none;
-    transition: opacity var(--duration-normal) var(--ease-premium);
+    transition: opacity var(--duration-slow) var(--ease-premium);
   }
 
   .project-media-card:hover .card-ambient-glow {

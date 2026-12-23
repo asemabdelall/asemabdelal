@@ -27,6 +27,7 @@ const navLinks = [
           </li>
         ))}
       </ul>
+      <span class="nav-indicator" aria-hidden="true"></span>
     </nav>
 
     <!-- Mobile Menu Button Trigger -->
@@ -46,7 +47,7 @@ const navLinks = [
   </div>
 
   <!-- Mobile Fullscreen Glass Overlay Menu -->
-  <div id="mobile-nav-overlay" class="mobile-nav-overlay" aria-hidden="true">
+  <div id="mobile-nav-overlay" class="mobile-nav-overlay" inert>
     <div class="mobile-nav-content">
       <nav class="mobile-nav-links" aria-label="Mobile Navigation">
         {navLinks.map((link, index) => (
@@ -82,12 +83,23 @@ const navLinks = [
     transition: background-color var(--duration-normal) var(--ease-premium),
                 backdrop-filter var(--duration-normal) var(--ease-premium),
                 padding var(--duration-normal) var(--ease-premium),
-                box-shadow var(--duration-normal) var(--ease-premium);
+                box-shadow var(--duration-normal) var(--ease-premium),
+                transform 520ms var(--ease-premium);
+    animation: header-in 1s var(--ease-premium) 100ms backwards;
+  }
+
+  @keyframes header-in {
+    from { opacity: 0; transform: translateY(-24px); }
+  }
+
+  /* Steps aside while reading down, returns on the way up */
+  .site-header.is-hidden:not(:focus-within) {
+    transform: translateY(-105%);
   }
 
   .site-header.is-scrolled {
     padding: 1.25rem var(--page-padding-x);
-    background: rgba(6, 7, 9, 0.88);
+    background: rgba(6, 7, 9, 0.92);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     border-bottom: none;
@@ -110,6 +122,8 @@ const navLinks = [
     letter-spacing: -0.02em;
     color: var(--text-primary);
     line-height: 1;
+    position: relative;
+    z-index: calc(var(--z-header) + 10);
     display: inline-flex;
     align-items: baseline;
     transition: opacity var(--duration-fast) var(--ease-premium);
@@ -119,15 +133,9 @@ const navLinks = [
     opacity: 0.85;
   }
 
-  .brand-monogram .accent-dot {
-    color: var(--accent);
-    margin-left: 1px;
-    font-size: 1.75rem;
-    line-height: 0;
-  }
-
   /* Desktop Nav */
   .desktop-nav {
+    position: relative;
     display: flex;
     align-items: center;
   }
@@ -151,8 +159,27 @@ const navLinks = [
     padding: 0.35rem 0;
   }
 
-  .nav-link:hover {
+  .nav-link:hover,
+  .nav-link[aria-current] {
     color: var(--text-primary);
+  }
+
+  /* One amber line that slides to the current section */
+  .nav-indicator {
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 1px;
+    height: 1px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: translateX(var(--x, 0)) scaleX(var(--w, 0));
+    opacity: 0;
+    transition: transform 620ms var(--ease-premium), opacity var(--duration-normal) var(--ease-premium);
+  }
+
+  .nav-indicator.is-on {
+    opacity: 1;
   }
 
   /* Mobile Circular Trigger */
@@ -161,6 +188,7 @@ const navLinks = [
   }
 
   .mobile-menu-trigger {
+    position: relative;
     width: 2.75rem;
     height: 2.75rem;
     border-radius: var(--radius-full);
@@ -210,29 +238,30 @@ const navLinks = [
     inset: 0;
     height: 100vh;
     height: 100dvh;
-    background-color: rgba(6, 7, 9, 0.98);
-    backdrop-filter: blur(28px);
-    -webkit-backdrop-filter: blur(28px);
+    background-color: #060709;
     z-index: var(--z-header);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 7rem var(--page-padding-x) 3.5rem;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--duration-normal) var(--ease-premium);
+    padding: clamp(5.5rem, 14dvh, 7rem) var(--page-padding-x) max(2rem, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    visibility: hidden;
+    /* Opens as a circle from the menu button */
+    clip-path: circle(0 at calc(100% - var(--page-padding-x) - 1.375rem) 2.9rem);
+    transition: clip-path 720ms var(--ease-premium), visibility 0s 720ms;
   }
 
   .mobile-nav-overlay.is-active {
-    opacity: 1;
-    pointer-events: auto;
+    visibility: visible;
+    clip-path: circle(150vmax at calc(100% - var(--page-padding-x) - 1.375rem) 2.9rem);
+    transition: clip-path 900ms var(--ease-premium), visibility 0s;
   }
 
   .mobile-nav-content {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 100%;
+    flex: 1;
     max-width: 500px;
     width: 100%;
     margin: 0 auto;
@@ -241,7 +270,7 @@ const navLinks = [
   .mobile-nav-links {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: clamp(0.6rem, 2.4dvh, 1.5rem);
     margin-top: 1rem;
   }
 
@@ -249,19 +278,20 @@ const navLinks = [
     display: flex;
     align-items: baseline;
     gap: 1.25rem;
-    font-size: 2.25rem;
+    font-size: clamp(1.6rem, 5.2dvh, 2.25rem);
+    line-height: 1.3;
     font-weight: 300;
     letter-spacing: -0.01em;
     color: var(--text-secondary);
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(28px);
     transition: opacity var(--duration-slow) var(--ease-premium),
                 transform var(--duration-slow) var(--ease-premium),
                 color var(--duration-fast) var(--ease-premium);
-    transition-delay: calc(var(--stagger-index) * 50ms + 80ms);
   }
 
   .mobile-nav-overlay.is-active .mobile-nav-link {
+    transition-delay: calc(var(--stagger-index) * 55ms + 180ms), calc(var(--stagger-index) * 55ms + 180ms), 0s;
     opacity: 1;
     transform: translateY(0);
   }
@@ -317,47 +347,79 @@ const navLinks = [
 </style>
 
 <script>
-  function initHeader() {
-    const header = document.getElementById('main-header');
-    const menuBtn = document.getElementById('mobile-menu-toggle');
-    const overlay = document.getElementById('mobile-nav-overlay');
-    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+  const header = document.getElementById('main-header')!;
+  const menuBtn = document.getElementById('mobile-menu-toggle')!;
+  const overlay = document.getElementById('mobile-nav-overlay')!;
+  const isOpen = () => menuBtn.classList.contains('is-open');
 
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        header?.classList.add('is-scrolled');
-      } else {
-        header?.classList.remove('is-scrolled');
-      }
-    };
+  // ---------- Hide on the way down, show on the way up ----------
+  let lastY = window.scrollY;
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle('is-scrolled', y > 40);
+    if (Math.abs(y - lastY) > 6) {
+      header.classList.toggle('is-hidden', y > lastY && y > 400 && !isOpen());
+      lastY = y;
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+  // ---------- Mobile menu ----------
+  const setMenu = (open: boolean) => {
+    menuBtn.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    overlay.classList.toggle('is-active', open);
+    overlay.inert = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) header.classList.remove('is-hidden');
+  };
 
-    const toggleMenu = () => {
-      const isOpen = menuBtn?.classList.toggle('is-open');
-      overlay?.classList.toggle('is-active');
-      menuBtn?.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      overlay?.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+  menuBtn.addEventListener('click', () => setMenu(!isOpen()));
+  overlay.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) {
+      setMenu(false);
+      menuBtn.focus();
+    }
+  });
+  window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => {
+    if (e.matches) setMenu(false);
+  });
 
-      if (isOpen) {
-        document.body.style.overflow = 'hidden';
-      } else {
-        document.body.style.overflow = '';
-      }
-    };
+  // ---------- Current section in the nav ----------
+  const nav = header.querySelector<HTMLElement>('.desktop-nav')!;
+  const indicator = header.querySelector<HTMLElement>('.nav-indicator')!;
+  const links = new Map(
+    [...nav.querySelectorAll<HTMLAnchorElement>('.nav-link')].map((a) => [a.hash.slice(1), a])
+  );
+  // Technologies has no link of its own: it reads as part of Services
+  const ownerOf = (id: string) => (id === 'technologies' ? 'services' : id);
+  let current: HTMLAnchorElement | undefined;
 
-    menuBtn?.addEventListener('click', toggleMenu);
+  const placeIndicator = () => {
+    indicator.classList.toggle('is-on', !!current);
+    if (!current) return;
+    const a = current.getBoundingClientRect();
+    indicator.style.setProperty('--x', `${a.left - nav.getBoundingClientRect().left}px`);
+    indicator.style.setProperty('--w', String(a.width));
+  };
 
-    mobileLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        if (menuBtn?.classList.contains('is-open')) {
-          toggleMenu();
-        }
-      });
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', initHeader);
-  document.addEventListener('astro:page-load', initHeader);
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const hit = entries.find((e) => e.isIntersecting);
+      if (!hit) return;
+      current?.removeAttribute('aria-current');
+      current = links.get(ownerOf(hit.target.id));
+      current?.setAttribute('aria-current', 'true');
+      placeIndicator();
+    },
+    { rootMargin: '-45% 0px -54% 0px' }
+  );
+  document.querySelectorAll('main > section[id]').forEach((s) => observer.observe(s));
+  window.addEventListener('resize', placeIndicator);
+  document.fonts.ready.then(placeIndicator);
 </script>

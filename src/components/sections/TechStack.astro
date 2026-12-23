@@ -63,13 +63,13 @@ const techStack: TechItem[] = [
 <section class="tech-stack-section section-padding" id="technologies" aria-label="Core Technology Stack">
   <div class="container">
     <div class="tech-header">
-      <h2 class="tech-headline">Core Technologies.</h2>
-      <p class="tech-subtext">Selected frameworks and runtimes used across client and internal products.</p>
+      <h2 class="tech-headline" data-title>Core Technologies.</h2>
+      <p class="tech-subtext" data-rise>Selected frameworks and runtimes used across client and internal products.</p>
     </div>
 
-    <div class="tech-grid">
+    <div class="tech-grid" data-group data-spotlight>
       {techStack.map((tech) => (
-        <div class="tech-card" style={`--tech-accent: ${tech.color};`}>
+        <div class="tech-card spot" style={`--tech-accent: ${tech.color}; --spot: ${tech.color};`}>
           <div class="tech-icon-box">
             <img 
               src={tech.iconPath} 
@@ -133,6 +133,7 @@ const techStack: TechItem[] = [
     padding: 1.5rem 1.75rem;
     background: linear-gradient(135deg, rgba(16, 20, 28, 0.6) 0%, rgba(10, 12, 16, 0.4) 100%);
     border-radius: var(--radius-lg);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
     overflow: hidden;
     transition: transform var(--duration-normal) var(--ease-premium),
                 background-color var(--duration-normal) var(--ease-premium),
@@ -142,7 +143,7 @@ const techStack: TechItem[] = [
   .tech-card:hover {
     transform: translateY(-4px);
     background: linear-gradient(135deg, rgba(22, 28, 38, 0.8) 0%, rgba(14, 17, 24, 0.6) 100%);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 16px 36px rgba(0, 0, 0, 0.5);
   }
 
   .tech-icon-box {

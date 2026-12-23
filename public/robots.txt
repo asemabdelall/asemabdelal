@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://asemabdelal.dev/sitemap-index.xml
+Sitemap: https://asemabdelal.vercel.app/sitemap-index.xml

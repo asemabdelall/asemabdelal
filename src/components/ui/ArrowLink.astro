@@ -2,7 +2,7 @@
 export interface Props {
   href: string;
   text: string;
-  variant?: 'pill' | 'text' | 'explore';
+  variant?: 'pill' | 'text' | 'explore' | 'visit';
   external?: boolean;
   class?: string;
 }
@@ -33,6 +33,13 @@ const rel = external ? "noopener noreferrer" : undefined;
     <span class="explore-text">{text}</span>
     <svg class="chevron-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+) : variant === 'visit' ? (
+  <a href={href} target={target} rel={rel} class={`visit-link ${className}`}>
+    <span class="visit-text">{text}<slot /></span>
+    <svg class="visit-arrow arrow-loop" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </a>
 ) : (
@@ -123,6 +130,44 @@ const rel = external ? "noopener noreferrer" : undefined;
 
   .explore-link:hover .chevron-svg {
     transform: translateY(3px);
+  }
+
+  /* Live project link: the underline redraws on hover */
+  .visit-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+    overflow: hidden;
+  }
+
+  .visit-text {
+    padding-bottom: 2px;
+    background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 1px no-repeat;
+    transition: background-size var(--duration-normal) var(--ease-premium);
+  }
+
+  .visit-arrow {
+    width: 14px;
+    height: 14px;
+    color: var(--accent);
+  }
+
+  @media (hover: hover) {
+    .visit-link:hover .visit-text {
+      animation: redraw 700ms var(--ease-premium);
+    }
+  }
+
+  @keyframes redraw {
+    0% { background-size: 100% 1px; background-position: 100% 100%; }
+    45% { background-size: 0 1px; background-position: 100% 100%; }
+    46% { background-size: 0 1px; background-position: 0 100%; }
+    100% { background-size: 100% 1px; background-position: 0 100%; }
   }
 
   /* Text Link with Slide Arrow */

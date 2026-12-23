@@ -2,7 +2,7 @@
 title: "Building Fast, Engaging Web Platforms that Users Love"
 description: "How thoughtful digital interactions and sub-second load times turn first-time visitors into loyal, repeat customers."
 publishedDate: "Nov 2025"
-readTime: "4 min read"
+readTime: "1 min read"
 tags: ["Product Strategy", "User Experience", "Growth"]
 featured: true
 order: 1

@@ -7,7 +7,6 @@ const experienceList = [
     description: 'Architecting end-to-end digital products, integrating intelligent AI workflows, and building high-performance, conversion-oriented web platforms.'
   },
   {
-    index: '2025',
     period: '2025',
     focus: 'Business Systems',
     subtitle: 'Enterprise Platforms & Operations',
@@ -25,10 +24,11 @@ const experienceList = [
 <section class="experience-section section-padding" id="experience" aria-label="Professional Experience">
   <div class="container">
     <div class="experience-header">
-      <h2 class="experience-heading">Experience.</h2>
+      <h2 class="experience-heading" data-title>Experience.</h2>
     </div>
 
-    <div class="experience-timeline">
+    <div class="experience-timeline" data-timeline>
+      <span class="timeline-rail" aria-hidden="true"></span>
       {experienceList.map((exp) => (
         <div class="timeline-row">
           <div class="timeline-period">
@@ -69,22 +69,67 @@ const experienceList = [
   }
 
   .experience-timeline {
+    --year: 120px;
+    --gap: clamp(3rem, 6vw, 6rem);
+    --rail: calc(var(--year) + var(--gap) / 2);
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    gap: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  /* The rail fills with amber as you read down the years */
+  .timeline-rail {
+    position: absolute;
+    left: var(--rail);
+    top: 0.9rem;
+    bottom: 0;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .timeline-rail::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(var(--accent), var(--accent-light));
+    transform: scaleY(var(--progress, 1));
+    transform-origin: 50% 0;
+  }
+
+  .timeline-row::before {
+    content: '';
+    position: absolute;
+    left: var(--rail);
+    top: 0.9rem;
+    width: 9px;
+    height: 9px;
+    margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px var(--bg), 0 0 22px 4px var(--accent-glow);
+    transition: background-color 500ms var(--ease-premium), box-shadow 500ms var(--ease-premium);
+  }
+
+  .timeline-row.is-ahead::before {
+    background: #3A3B3E;
+    box-shadow: 0 0 0 5px var(--bg);
+  }
+
+  .period-text {
+    transition: color 500ms var(--ease-premium);
+  }
+
+  .timeline-row.is-ahead .period-text {
+    color: var(--text-muted);
   }
 
   .timeline-row {
+    position: relative;
     display: grid;
-    grid-template-columns: 160px 1fr;
-    gap: clamp(1.5rem, 3.5vw, 3.5rem);
-    padding: clamp(1.5rem, 2.5vw, 2.25rem) 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    grid-template-columns: var(--year) 1fr;
+    gap: var(--gap);
     align-items: baseline;
-  }
-
-  .timeline-row:last-child {
-    border-bottom: none;
   }
 
   .timeline-period {
@@ -134,9 +179,18 @@ const experienceList = [
   }
 
   @media (max-width: 768px) {
+    .experience-timeline {
+      --rail: 4px;
+      padding-left: 2rem;
+    }
+
     .timeline-row {
       grid-template-columns: 1fr;
       gap: 0.75rem;
+    }
+
+    .timeline-row::before {
+      left: calc(var(--rail) - 2rem);
     }
   }
 </style>

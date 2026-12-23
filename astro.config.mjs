@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://asemabdelal.dev',
+  site: 'https://asemabdelal.vercel.app',
   integrations: [sitemap()],
   image: {
     service: {

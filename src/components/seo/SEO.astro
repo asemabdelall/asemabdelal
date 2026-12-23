@@ -10,7 +10,7 @@ export interface Props {
 const {
   title = "Asem Abdelal — Senior Product Engineer & Systems Architect",
   description = "Scalable products. Thoughtful systems. Portfolio of Asem Abdelal — specializing in high-throughput backend architecture, realtime systems, mobile applications, and AI integrations.",
-  image = "/og-image.png",
+  image = "/og-image.jpg",
   canonicalURL = Astro.url.href,
   type = "website"
 } = Astro.props;
@@ -22,10 +22,10 @@ const jsonLd = {
   "@type": "Person",
   "name": "Asem Abdelal",
   "jobTitle": "Senior Product Engineer & Systems Architect",
-  "url": "https://asemabdelal.dev",
+  "url": Astro.site,
   "sameAs": [
-    "https://github.com/asemabdelal",
-    "https://linkedin.com/in/asemabdelal"
+    "https://github.com/asemabdelall",
+    "https://www.instagram.com/asemabdelall/"
   ],
   "knowsAbout": [
     "Product Engineering",
@@ -51,21 +51,26 @@ const jsonLd = {
 
 <!-- Favicons & Icons -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="apple-touch-icon" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={siteTitle} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.site || 'https://asemabdelal.dev')} />
+<meta property="og:image" content={new URL(image, Astro.site)} />
+
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="BUILD — Asem Abdelal, product engineer" />
+<meta property="og:site_name" content="Asem Abdelal" />
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={canonicalURL} />
-<meta property="twitter:title" content={siteTitle} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.site || 'https://asemabdelal.dev')} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={siteTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(image, Astro.site)} />
 
 <!-- Structured Data (JSON-LD) -->
 <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

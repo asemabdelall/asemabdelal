@@ -2,7 +2,7 @@
 title: "Designing Intuitive Mobile Experiences that Keep Customers Coming Back"
 description: "Principles for creating tactile, gesture-driven mobile apps that feel natural and effortless in your user's hands."
 publishedDate: "Apr 2025"
-readTime: "5 min read"
+readTime: "1 min read"
 tags: ["Mobile UX", "Product Design", "Retention"]
 featured: true
 order: 3

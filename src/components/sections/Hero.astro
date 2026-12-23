@@ -7,14 +7,18 @@ import ArrowLink from '../ui/ArrowLink.astro';
 <section class="hero-section" id="hero" aria-label="Hero Introduction">
   <!-- Background Photography Container -->
   <div class="hero-media-wrapper">
+    <div class="hero-media-parallax">
     <Image 
       src={heroBg} 
+      widths={[640, 1024]}
+      sizes="100vw"
       alt="Developer workspace at night with city skyline and warm ambient lighting" 
       class="hero-bg-image"
       loading="eager"
       fetchpriority="high"
       decoding="async"
     />
+    </div>
     
     <!-- Atmospheric Visual Overlays -->
     <div class="hero-gradient-overlay" aria-hidden="true"></div>
@@ -26,7 +30,10 @@ import ArrowLink from '../ui/ArrowLink.astro';
   <div class="hero-content-container">
     <div class="hero-text-block">
       <h1 class="hero-headline">
-        <span class="hero-word">BUILD</span>
+        <span class="sr-only">Asem Abdelal — Build</span>
+        <span class="hero-word" data-build aria-hidden="true">{[...'BUILD'].map((letter, i) => (
+          <span class="build-letter" style={`--i: ${i};`}>{letter}</span>
+        ))}</span>
       </h1>
       <p class="hero-subheadline">
         Scalable products. Thoughtful systems.
@@ -36,7 +43,7 @@ import ArrowLink from '../ui/ArrowLink.astro';
     <!-- Bottom Left Interaction Trigger -->
     <div class="hero-explore-wrapper">
       <ArrowLink 
-        href="#about" 
+        href="#work" 
         text="EXPLORE WORK" 
         variant="explore" 
         class="hero-explore-btn"
@@ -72,7 +79,13 @@ import ArrowLink from '../ui/ArrowLink.astro';
     pointer-events: none;
   }
 
+  .hero-media-parallax {
+    position: absolute;
+    inset: 0;
+  }
+
   .hero-bg-image {
+    animation: lights-on 2.4s var(--ease-premium) backwards;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -159,6 +172,46 @@ import ArrowLink from '../ui/ArrowLink.astro';
     letter-spacing: 0.01em;
     user-select: none;
     text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Each letter rises from the baseline, then the lamp in the photo
+     (on the right) sweeps its light across the word */
+  .hero-word .build-letter {
+    animation:
+      letter-build 1.1s var(--ease-premium) calc(250ms + var(--i) * 85ms) backwards,
+      letter-light 1s ease-in-out calc(1350ms + (4 - var(--i)) * 90ms);
+  }
+
+  @keyframes letter-build {
+    from {
+      transform: translateY(100%);
+      clip-path: inset(0 -10% 100% -10%);
+      font-weight: 100;
+    }
+    to {
+      transform: none;
+      clip-path: inset(-10% -10% -10% -10%);
+    }
+  }
+
+  @keyframes letter-light {
+    40% { color: var(--accent-light); }
+  }
+
+  @keyframes lights-on {
+    from { transform: scale(1.12); filter: brightness(0.25); }
+  }
+
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(22px); }
+  }
+
+  .hero-subheadline {
+    animation: rise-in 1s var(--ease-premium) 850ms backwards;
+  }
+
+  .hero-explore-wrapper {
+    animation: rise-in 1s var(--ease-premium) 1050ms backwards;
   }
 
   /* Supporting Copy */

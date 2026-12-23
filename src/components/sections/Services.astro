@@ -46,18 +46,18 @@ const services = [
 >
   <div class="container">
     <div class="services-header">
-      <h2 class="services-heading">Services.</h2>
-      <p class="services-subtext">
+      <h2 class="services-heading" data-title>Services.</h2>
+      <p class="services-subtext" data-rise>
         Technical execution across web platforms, mobile applications, realtime
         infrastructure, and AI systems.
       </p>
     </div>
 
     <!-- Clean Typographic Bento Grid matching TechStack background & hover with Unified Accent -->
-    <div class="services-grid">
+    <div class="services-grid" data-group data-spotlight>
       {
         services.map((service) => (
-          <article class="service-card">
+          <article class="service-card spot">
             <div class="service-top">
               <span class="service-index">{service.index}</span>
             </div>
@@ -123,6 +123,7 @@ const services = [
       rgba(10, 12, 16, 0.4) 100%
     );
     border-radius: var(--radius-lg);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
     overflow: hidden;
     transition:
       transform var(--duration-normal) var(--ease-premium),
@@ -137,7 +138,7 @@ const services = [
       rgba(22, 28, 38, 0.8) 0%,
       rgba(14, 17, 24, 0.6) 100%
     );
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 16px 36px rgba(0, 0, 0, 0.5);
   }
 
   .service-top {

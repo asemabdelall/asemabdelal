@@ -5,9 +5,6 @@
 
 @import './tokens.css';
 
-/* Import clean modern typography */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Geist:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
-
 /* CSS Reset */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -34,7 +31,7 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   font-size: var(--text-body);
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -102,6 +99,10 @@ img, svg, picture, video {
   border-radius: var(--radius-sm);
 }
 
+#main-content:focus {
+  outline: none;
+}
+
 /* Layout Utilities */
 .container {
   width: 100%;
@@ -126,24 +127,98 @@ img, svg, picture, video {
   padding-bottom: var(--section-spacing);
 }
 
-/* Monogram Serif Styling */
-.brand-monogram {
-  font-family: var(--font-serif);
-  font-size: 1.625rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  display: inline-flex;
-  align-items: baseline;
-  user-select: none;
+/* Accessibility helpers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.brand-monogram .accent-dot {
-  color: var(--accent);
-  margin-left: 1px;
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: var(--z-modal);
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: #060709;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transform: translateY(-200%);
 }
 
+.skip-link:focus {
+  color: #060709;
+  transform: none;
+}
 
+/* ==========================================================================
+   MOTION
+   Entrances above the fold are pure CSS, so nothing flashes or waits for JS.
+   Everything on scroll lives in src/scripts/animations.ts.
+   ========================================================================== */
+
+/* The word BUILD: one span per letter. --h (0-1) is how close the cursor is. */
+.build-letter {
+  --h: 0;
+  display: inline-block;
+  font-weight: calc(300 + var(--h) * 380);
+  color: color-mix(in oklab, currentColor, var(--accent-light) calc(var(--h) * 75%));
+}
+
+/* Masked heading lines (SplitText): leave room for descenders */
+.reveal-line-mask {
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+
+/* While GSAP moves an element, its hover transition must not fight it */
+.is-revealing {
+  transition: none !important;
+}
+
+/* Border light that follows the cursor across a group of cards */
+.spot {
+  --mx: -400px;
+  --my: -400px;
+}
+
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--mx) var(--my), var(--spot, var(--accent)), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-slow) var(--ease-premium);
+}
+
+[data-spotlight]:hover .spot::before {
+  opacity: 0.75;
+}
+
+/* Arrows leave through one corner and come back from the other */
+@keyframes arrow-loop {
+  45% { transform: translate(110%, -110%); opacity: 0; }
+  46% { transform: translate(-110%, 110%); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+@media (hover: hover) {
+  a:hover > .arrow-loop {
+    animation: arrow-loop 520ms var(--ease-premium);
+  }
+}
 
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
@@ -154,6 +229,8 @@ img, svg, picture, video {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }

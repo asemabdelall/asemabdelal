@@ -2,6 +2,8 @@
 import SEO from '../components/seo/SEO.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import '@fontsource-variable/geist';
+import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 
 export interface Props {
@@ -17,26 +19,22 @@ const { title, description, image } = Astro.props;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
     <SEO title={title} description={description} image={image} />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <Header />
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer />
 
     <!-- GSAP & Scroll Animation Engine -->
     <script>
-      import { initGSAPAnimations } from '../scripts/animations';
+      import { initAnimations } from '../scripts/animations';
 
-      document.addEventListener('DOMContentLoaded', () => {
-        initGSAPAnimations();
-      });
-
-      document.addEventListener('astro:page-load', () => {
-        initGSAPAnimations();
-      });
+      initAnimations();
     </script>
   </body>
 </html>

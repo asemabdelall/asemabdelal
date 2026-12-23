@@ -24,13 +24,13 @@ const pillars = [
 <section class="about-section section-padding" id="about" aria-label="About Philosophy">
   <div class="container">
     <div class="about-header">
-      <h2 class="about-statement">
+      <h2 class="about-statement" data-read>
         I design and build digital products for <span class="text-highlight">web and mobile</span>.
       </h2>
     </div>
 
     <!-- 3 Horizontal Pillars across width -->
-    <div class="about-pillars">
+    <div class="about-pillars" data-group>
       {pillars.map((pillar) => (
         <div class="pillar-item" style={`--pillar-color: ${pillar.color};`}>
           <span class="pillar-index">{pillar.index}</span>
@@ -65,9 +65,7 @@ const pillars = [
   }
 
   .text-highlight {
-    color: var(--text-primary);
-    position: relative;
-    display: inline-block;
+    background: linear-gradient(var(--accent), var(--accent)) 0 96% / calc(var(--u, 1) * 100%) 2px no-repeat;
   }
 
   /* 3-Column Horizontal Grid */
@@ -78,9 +76,21 @@ const pillars = [
   }
 
   .pillar-item {
+    position: relative;
+    padding-top: 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
+  }
+
+  .pillar-item::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--pillar-color), rgba(255, 255, 255, 0.08) 60%);
+    transform: scaleX(var(--line, 1));
+    transform-origin: 0 50%;
   }
 
   .pillar-index {

@@ -9,17 +9,17 @@ import Notes from '../../components/sections/Notes.astro';
 >
   <div class="notes-page-header">
     <div class="container">
-      <h1 class="page-title">Insights.</h1>
+      <h1 class="page-title" data-title>Insights.</h1>
       <p class="page-desc">Practical thoughts on turning digital concepts into scalable, revenue-generating products.</p>
     </div>
   </div>
-  <Notes />
+  <Notes heading={false} />
 </BaseLayout>
 
 <style>
   .notes-page-header {
     padding-top: 9rem;
-    padding-bottom: 1.5rem;
+    padding-bottom: 0;
   }
 
   .page-title {
