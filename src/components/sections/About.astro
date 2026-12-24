@@ -1,128 +1,358 @@
 ---
-const pillars = [
+import { getImage } from 'astro:assets';
+import ArrowLink from '../ui/ArrowLink.astro';
+import asem from '../../assets/images/story/asem.png';
+import asemClose from '../../assets/images/story/asem-close.png';
+import systems from '../../assets/images/story/systems.png';
+import assistants from '../../assets/images/story/assistants.png';
+import robots from '../../assets/images/story/robots.png';
+
+const story = [
   {
-    index: '01',
-    title: 'Speed & Reliability',
-    desc: 'Fast page loads and stable architecture across devices.',
-    color: '#38BDF8'
+    stem: "I'm",
+    word: 'Asem.',
+    text: "I'm 18, an AI and tech specialist in Kuwait. I like things that talk, think and move, so I build them.",
+    image: asem,
+    alt: 'Pixel-art portrait of Asem in a black suit and glasses',
+    caption: 'Asem Abdelal',
   },
   {
-    index: '02',
-    title: 'End-to-End Execution',
-    desc: 'From system design and APIs to frontend delivery and cloud setup.',
-    color: '#D99A4C'
+    stem: 'I build',
+    word: 'systems.',
+    text: 'Gold Pro is a construction company in Kuwait. I built its ERP: clients, projects, accounts and the team, all in one place.',
+    image: systems,
+    alt: 'GoldPro ERP dashboard greeting Asem in Arabic',
+    caption: 'GoldPro ERP',
   },
   {
-    index: '03',
-    title: 'Design & UX Detail',
-    desc: 'Clean typography, cohesive design systems, and intuitive flows.',
-    color: '#A855F7'
-  }
+    stem: 'I build',
+    word: 'assistants.',
+    text: "Imran answers building questions on Gold Pro's website. Techno, our robot, picks up a live voice call and talks about itself in Arabic or English.",
+    image: assistants,
+    alt: 'Imran, the AI consultant, asking how it can help',
+    caption: 'Imran, the AI consultant',
+  },
+  {
+    stem: 'I build',
+    word: 'robots.',
+    text: "I captain Tech Legends and write our robot's code. At AUM Robotics 2026 we finished 12th out of more than 230 teams.",
+    image: robots,
+    alt: 'VEX V5 field with robots inside the team simulator',
+    caption: 'The VEX V5 field, in our simulator',
+  },
+  {
+    stem: "What's",
+    word: 'next?',
+    text: "I'm just getting started. If you have an idea that sounds a little too ambitious, that's the one I want to hear.",
+    image: asemClose,
+    alt: 'Close-up of the pixel-art portrait',
+    caption: 'Ready when you are',
+    link: true,
+  },
 ];
+
+const chapters = await Promise.all(
+  story.map(async (c) => ({
+    ...c,
+    src: (await getImage({ src: c.image, width: Math.min(960, c.image.width), format: 'webp', quality: 82 })).src,
+    size: Math.min(960, c.image.width),
+  }))
+);
 ---
 
-<section class="about-section section-padding" id="about" aria-label="About Philosophy">
-  <div class="container">
-    <div class="about-header">
-      <h2 class="about-statement" data-read>
-        I design and build digital products for <span class="text-highlight">web and mobile</span>.
-      </h2>
-    </div>
+<section class="about-section" id="about" aria-label="About Asem">
+  <div class="story" data-story style={`--chapters: ${chapters.length};`}>
+    <div class="story-stage">
+      <div class="container story-grid">
+        <!-- One screen for the whole story: every chapter is rebuilt from its pixels -->
+        <figure class="story-screen" aria-hidden="true">
+          <canvas class="story-canvas" width="720" height="720"></canvas>
+          <figcaption class="story-caption"></figcaption>
+        </figure>
 
-    <!-- 3 Horizontal Pillars across width -->
-    <div class="about-pillars" data-group>
-      {pillars.map((pillar) => (
-        <div class="pillar-item" style={`--pillar-color: ${pillar.color};`}>
-          <span class="pillar-index">{pillar.index}</span>
-          <div class="pillar-content">
-            <h3 class="pillar-title">{pillar.title}</h3>
-            <p class="pillar-desc">{pillar.desc}</p>
+        <div class="story-chapters">
+          {chapters.map((c, i) => (
+            <article class={`chapter ${i === 0 ? 'is-current' : ''}`} data-stem={c.stem}>
+              <img class="chapter-image" src={c.src} alt={c.alt} width={c.size} height={c.size} loading="lazy" data-caption={c.caption} />
+              <div class="chapter-copy">
+                <h2 class="chapter-title">
+                  <span class="chapter-mask"><span class="chapter-stem">{c.stem}</span></span>{' '}
+                  <span class="chapter-mask"><span class="chapter-word">{c.word}</span></span>
+                </h2>
+                <p class="chapter-text">{c.text}</p>
+                {c.link && <ArrowLink href="#contact" text="Tell me about it" variant="visit" class="chapter-link" />}
+              </div>
+            </article>
+          ))}
+
+          <div class="story-steps">
+            {chapters.map((c, i) => (
+              <button type="button" class="story-step" aria-label={`${c.stem} ${c.word}`} data-step={i}></button>
+            ))}
           </div>
         </div>
-      ))}
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .about-section {
-    background: linear-gradient(to bottom, rgba(6, 7, 9, 0.4) 0%, rgba(6, 7, 9, 0.95) 12%, var(--bg) 25%, var(--bg) 100%);
+    background: linear-gradient(to bottom, rgba(6, 7, 9, 0.4) 0%, rgba(6, 7, 9, 0.95) 12vh, var(--bg) 30vh, var(--bg) 100%);
     position: relative;
     z-index: 2;
   }
 
-  .about-header {
-    max-width: 980px;
-    margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  /* ---------- Plain version: a readable list, chapter after chapter ---------- */
+  .story {
+    padding-block: var(--section-spacing);
   }
 
-  .about-statement {
-    font-size: var(--text-title-1);
-    font-weight: 300;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
+  .story-screen,
+  .story-steps {
+    display: none;
   }
 
-  .text-highlight {
-    background: linear-gradient(var(--accent), var(--accent)) 0 96% / calc(var(--u, 1) * 100%) 2px no-repeat;
-  }
-
-  /* 3-Column Horizontal Grid */
-  .about-pillars {
+  .story-chapters {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(2rem, 4vw, 4rem);
+    gap: clamp(3.5rem, 8vw, 6rem);
   }
 
-  .pillar-item {
-    position: relative;
-    padding-top: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
+  .chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 6vw, 5rem);
+    align-items: center;
   }
 
-  .pillar-item::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 1px;
-    background: linear-gradient(90deg, var(--pillar-color), rgba(255, 255, 255, 0.08) 60%);
-    transform: scaleX(var(--line, 1));
-    transform-origin: 0 50%;
+  .chapter-image {
+    width: 100%;
+    border-radius: var(--radius-md);
   }
 
-  .pillar-index {
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--pillar-color);
-  }
-
-  .pillar-content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .pillar-title {
-    font-size: 1.15rem;
-    font-weight: 500;
+  .chapter-title {
+    font-size: clamp(3rem, 8.2vw, 7.25rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.035em;
     color: var(--text-primary);
-    letter-spacing: -0.01em;
   }
 
-  .pillar-desc {
-    font-size: var(--text-sm);
+  .chapter-mask {
+    display: block;
+    overflow: clip;
+    padding: 0.06em 0.06em 0.2em 0;
+    margin-bottom: -0.16em;
+  }
+
+  .chapter-stem,
+  .chapter-word {
+    display: inline-block;
+  }
+
+  .chapter-word {
+    color: var(--accent);
+  }
+
+  .chapter-text {
+    margin-top: clamp(1.25rem, 2.4vw, 2rem);
+    max-width: 33rem;
+    font-size: var(--text-body-lg);
+    line-height: 1.65;
     color: var(--text-secondary);
-    line-height: 1.6;
+  }
+
+  .chapter-copy :global(.chapter-link) {
+    margin-top: 1.25rem;
+    font-size: var(--text-body);
+  }
+
+  @media (max-width: 680px) {
+    .chapter {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- Staged version (class added by story.ts) ---------- */
+  .story.is-staged {
+    --step: 78vh;
+    padding-block: 0;
+    height: calc(100vh + var(--step) * var(--chapters));
+    height: calc(100svh + var(--step) * var(--chapters));
+  }
+
+  .is-staged .story-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    display: grid;
+    align-items: center;
+    overflow: clip;
+  }
+
+  .is-staged .story-grid {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6.5rem);
+    align-items: center;
+  }
+
+  .is-staged .story-screen {
+    display: block;
+    width: min(40vw, 68vh, 37rem);
+    width: min(40vw, 68svh, 37rem);
+  }
+
+  .story-canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    height: auto;
+  }
+
+  .story-caption {
+    margin-top: 0.9rem;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .is-staged .story-chapters {
+    position: relative;
+    gap: 0;
+  }
+
+  .is-staged .chapter {
+    grid-area: 1 / 1;
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0s 420ms;
+  }
+
+  .is-staged .chapter.is-current {
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .is-staged .chapter-image {
+    display: none;
+  }
+
+  /* Words roll like a split-flap board: out through the top, in from below */
+  .is-staged :is(.chapter-stem, .chapter-word) {
+    transform: translateY(112%);
+    transition: transform 900ms var(--ease-premium);
+  }
+
+  .is-staged .chapter.is-past :is(.chapter-stem, .chapter-word) {
+    transform: translateY(-122%);
+    transition: transform 340ms cubic-bezier(0.55, 0, 0.8, 0.3);
+  }
+
+  .is-staged .chapter.is-current :is(.chapter-stem, .chapter-word) {
+    transform: none;
+    transition: transform 900ms var(--ease-premium) 330ms;
+  }
+
+  /* "I build" stays put while only the last word changes */
+  .is-staged .chapter.keeps-stem .chapter-stem {
+    transform: none;
+    transition: none;
+  }
+
+  .is-staged .chapter.keeps-stem:not(.is-current) .chapter-stem {
+    visibility: hidden;
+  }
+
+  .is-staged :is(.chapter-text, .chapter-copy > :global(.chapter-link)) {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 260ms ease, transform 260ms ease;
+  }
+
+  .is-staged .chapter.is-current :is(.chapter-text, .chapter-copy > :global(.chapter-link)) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 700ms var(--ease-premium) 420ms, transform 700ms var(--ease-premium) 420ms;
+  }
+
+  /* Progress, in pixels */
+  .is-staged .story-steps {
+    display: flex;
+    margin: clamp(1rem, 3vh, 2.5rem) 0 0 -0.5rem;
+  }
+
+  .story-step {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .story-step::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    background: rgba(255, 255, 255, 0.16);
+    transition: background-color var(--duration-normal) var(--ease-premium), transform var(--duration-normal) var(--ease-premium);
+  }
+
+  .story-step.is-done::before {
+    background: rgba(217, 154, 76, 0.45);
+  }
+
+  .story-step.is-on::before {
+    background: var(--accent);
+    transform: scale(1.35);
+  }
+
+  .story-step:hover::before {
+    background: var(--accent-light);
   }
 
   @media (max-width: 860px) {
-    .about-pillars {
-      grid-template-columns: 1fr;
-      gap: 2.25rem;
+    .story.is-staged {
+      --step: 62vh;
+    }
+
+    .is-staged .story-stage {
+      align-items: end;
+      padding-bottom: max(1.5rem, 5svh);
+    }
+
+    .is-staged .story-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(1.25rem, 3.5svh, 2.25rem);
+    }
+
+    .is-staged .story-screen {
+      width: min(100%, 36vh);
+      width: min(100%, 36svh);
+    }
+
+    .is-staged .chapter-title {
+      font-size: clamp(2.6rem, min(14vw, 8svh), 5.5rem);
+    }
+
+    .is-staged .chapter-text {
+      margin-top: 1rem;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .is-staged .story-steps {
+      margin-top: 0.5rem;
+    }
+
+    .story-caption {
+      margin-top: 0.6rem;
     }
   }
 </style>
+
+<script>
+  import { initStory } from '../../scripts/story';
+  initStory();
+</script>

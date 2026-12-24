@@ -10,11 +10,12 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  *   data-title       heading rises line by line from behind a mask
  *   data-rise        short text fades up
  *   data-group       children arrive one after another
- *   data-read        words light up as the reader scrolls through them
  *   data-timeline    rail fills and years switch on
  *   data-build       the word BUILD: letters react to the cursor
  *   data-tilt        project screenshot leans towards the cursor
  *   data-spotlight   card borders light up around the cursor
+ *
+ * The About story has its own script, story.ts.
  *
  * Nothing here is needed to read the page: with reduced motion, or without
  * JS, everything is simply in place.
@@ -81,37 +82,9 @@ function hero() {
   );
 }
 
-function statement() {
-  all('[data-read]').forEach((el) => {
-    const highlight = el.querySelector('.text-highlight');
-    const { words } = SplitText.create(el, { type: 'words' });
-    const tl = gsap.timeline({
-      scrollTrigger: { trigger: el, start: 'top 82%', end: 'top 34%', scrub: 0.6 },
-    });
-    tl.fromTo(words, { opacity: 0.14 }, { opacity: 1, stagger: 0.12, duration: 0.4, ease: 'none' });
-    if (highlight) tl.fromTo(highlight, { '--u': 0 }, { '--u': 1, duration: 0.6, ease: 'none' }, '-=0.2');
-  });
-}
-
 function groups() {
   all('[data-group]').forEach((group) => reveal([...group.children], group));
   all('[data-rise]').forEach((el) => reveal([el], el, { y: 20, delay: 0.12 }));
-
-  // Hairlines above the three pillars draw from the left
-  const pillars = all('.pillar-item');
-  if (pillars.length) {
-    gsap.fromTo(
-      pillars,
-      { '--line': 0 },
-      {
-        '--line': 1,
-        duration: 1.5,
-        stagger: 0.14,
-        ease: 'expo.inOut',
-        scrollTrigger: { trigger: pillars[0], start: 'top 86%', once: true },
-      }
-    );
-  }
 }
 
 function projects() {
@@ -275,7 +248,6 @@ export function initAnimations() {
 
   mm.add(motion, () => {
     hero();
-    statement();
     titles();
     groups();
     projects();

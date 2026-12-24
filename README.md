@@ -1,4 +1,4 @@
-# Asem Abdelal — Principal Digital Product Engineer & Full-Stack Architect
+# Asem Abdelal — AI & Tech Specialist
 
 A high-performance, editorial digital portfolio built with **Astro 5**, **TypeScript**, **Vanilla CSS Design Tokens**, and **GSAP Motion & ScrollTrigger**. Engineered with sub-second page loads, zero client-side layout shifts, and high conversion aesthetics.
 
