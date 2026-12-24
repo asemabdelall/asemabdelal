@@ -6,12 +6,14 @@ import asemClose from '../../assets/images/story/asem-close.png';
 import systems from '../../assets/images/story/systems.png';
 import assistants from '../../assets/images/story/assistants.png';
 import robots from '../../assets/images/story/robots.png';
+import googleCloud from '../../assets/images/google-cloud.svg?url';
 
 const story = [
   {
     stem: "I'm",
     word: 'Asem.',
-    text: "I'm 18, an AI and tech specialist in Kuwait. I like things that talk, think and move, so I build them.",
+    text: "I'm 18, an AI and tech specialist in Kuwait, certified by Google Cloud. I like things that talk, think and move, so I build them.",
+    credential: 'Professional Machine Learning Engineer',
     image: asem,
     alt: 'Pixel-art portrait of Asem in a black suit and glasses',
     caption: 'Asem Abdelal',
@@ -80,6 +82,12 @@ const chapters = await Promise.all(
                   <span class="chapter-mask"><span class="chapter-word">{c.word}</span></span>
                 </h2>
                 <p class="chapter-text">{c.text}</p>
+                {c.credential && (
+                  <p class="credential">
+                    <img src={googleCloud} alt="Google Cloud" width="123" height="20" />
+                    <span class="credential-name"><span class="sr-only">certified </span>{c.credential}</span>
+                  </p>
+                )}
                 {c.link && <ArrowLink href="#contact" text="Tell me about it" variant="visit" class="chapter-link" />}
               </div>
             </article>
@@ -162,9 +170,44 @@ const chapters = await Promise.all(
     color: var(--text-secondary);
   }
 
+  /* Google's own logo, then the exact name on the certificate */
+  .credential {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.15rem;
+    margin-top: clamp(1.25rem, 2.4vw, 2rem);
+  }
+
+  .credential img {
+    width: auto;
+    height: 1.375rem;
+  }
+
+  .credential-name {
+    font-size: var(--text-body);
+    line-height: 1.4;
+    color: var(--text-primary);
+    padding-left: 1.15rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
   .chapter-copy :global(.chapter-link) {
     margin-top: 1.25rem;
     font-size: var(--text-body);
+  }
+
+  /* Too narrow for one line: stack, no divider */
+  @media (max-width: 480px), (min-width: 681px) and (max-width: 1140px) {
+    .credential {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .credential-name {
+      padding-left: 0;
+      border-left: 0;
+    }
   }
 
   @media (max-width: 680px) {
@@ -266,13 +309,13 @@ const chapters = await Promise.all(
     visibility: hidden;
   }
 
-  .is-staged :is(.chapter-text, .chapter-copy > :global(.chapter-link)) {
+  .is-staged :is(.chapter-text, .credential, .chapter-copy > :global(.chapter-link)) {
     opacity: 0;
     transform: translateY(14px);
     transition: opacity 260ms ease, transform 260ms ease;
   }
 
-  .is-staged .chapter.is-current :is(.chapter-text, .chapter-copy > :global(.chapter-link)) {
+  .is-staged .chapter.is-current :is(.chapter-text, .credential, .chapter-copy > :global(.chapter-link)) {
     opacity: 1;
     transform: none;
     transition: opacity 700ms var(--ease-premium) 420ms, transform 700ms var(--ease-premium) 420ms;
@@ -340,6 +383,10 @@ const chapters = await Promise.all(
       margin-top: 1rem;
       font-size: 1rem;
       line-height: 1.55;
+    }
+
+    .is-staged .credential {
+      margin-top: 1rem;
     }
 
     .is-staged .story-steps {
